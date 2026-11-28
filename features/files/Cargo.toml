@@ -1,0 +1,25 @@
+[package]
+name = "claw-feature-files"
+version = "0.0.1"
+description = "Workspace file tree, file viewer, Markdown/HTML/table/Mermaid/image/video previews, link resolution, and file watcher engine for Claw (Rune)"
+edition = "2024"
+license.workspace = true
+publish = false
+
+[dependencies]
+harness-log = { path = "../../crates/harness-log" }
+browser-policy = { path = "../../crates/browser-policy" }
+claw-code-view = { path = "../../crates/claw-code-view" }
+claw-i18n = { path = "../../crates/claw-i18n" }
+claw-kernel = { path = "../../crates/claw-kernel" }
+claw-kit = { path = "../../crates/claw-kit" }
+claw-search = { path = "../../crates/claw-search" }
+claw-ui = { path = "../../crates/claw-ui" }
+rune.workspace = true
+rune-kit = { workspace = true, features = ["markdown", "mermaid"] }
+rune-theme-claw.workspace = true
+scraper = { version = "0.24", default-features = false }
+serde_json.workspace = true
+
+[lints]
+workspace = true

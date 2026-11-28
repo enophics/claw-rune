@@ -1,0 +1,169 @@
+[package]
+name = "claw-desktop"
+version = "0.0.1"
+description = "Claw (Rune), the native Rune desktop client for Claw"
+edition.workspace = true
+license.workspace = true
+
+[lib]
+name = "claw_desktop"
+path = "src/lib.rs"
+test = false
+doctest = false
+
+[[bin]]
+name = "claw-desktop"
+path = "src/main.rs"
+test = false
+
+[features]
+default = ["knobs", "office", "stories"]
+# Word, Excel and PowerPoint previews (`office`): BetterOffice's engines and Vello, which draws
+# their display lists on the GPU. About 6 MB of font packs and the engines; a build without it
+# shows Office files as binary.
+office = ["dep:office-preview", "dep:claw-feature-office"]
+# The office engines in a library beside the app (`crates/office-library`), loaded at the first
+# office file, instead of in the exe: 24 MiB the system does not read before a first launch. The
+# build must ship the library (macOS: `build-app.sh` with `CLAW_RUNE_OFFICE_LIBRARY=1`).
+office-library = ["office", "claw-feature-office/library"]
+# Standalone storybook modules under `stories/{composer,shell,timeline}/`.
+stories = []
+# The embedded browser's engine. Enabled on macOS, Windows and Linux below.
+browser = ["browser-pane/engine"]
+# Harness builds: the browser engine install's injected faults (CLAW_BROWSER_FAULT_DISK_FULL).
+browser-faults = ["browser-pane/faults"]
+# Measuring builds: heap dumps by allocation site, with the GPU's allocations, each plugin VM's
+# Luau heap and SQLite's (procwatch `alloc-sites`).
+alloc-sites = ["procwatch/alloc-sites", "rune/alloc-sites"]
+# Per-frame stage timings for a live window, written to RUNE_FRAME_LOG (a diagnostic build).
+frame-profile = ["rune/frame-profile"]
+# The ⌘⇧K tuning layer.
+knobs = ["rune-knobs/panel"]
+
+[dependencies]
+base64.workspace = true
+net-trust = { path = "../../crates/net-trust" }
+url.workspace = true
+browser-policy = { path = "../../crates/browser-policy" }
+harness-log = { path = "../../crates/harness-log" }
+office-preview = { path = "../../crates/office-preview", optional = true }
+claw-code-view = { path = "../../crates/claw-code-view" }
+claw-feature-annotations = { path = "../../features/annotations" }
+claw-feature-composer-input = { path = "../../features/composer-input" }
+claw-feature-connect = { path = "../../features/connect" }
+claw-feature-egg = { path = "../../features/egg" }
+claw-feature-files = { path = "../../features/files" }
+claw-feature-find = { path = "../../features/find" }
+claw-feature-history = { path = "../../features/history" }
+claw-feature-inbox = { path = "../../features/inbox" }
+claw-feature-mcp = { path = "../../features/mcp" }
+claw-feature-mentions = { path = "../../features/mentions" }
+claw-feature-narrow = { path = "../../features/narrow" }
+claw-feature-office = { path = "../../features/office", optional = true }
+claw-feature-panels = { path = "../../features/panels" }
+claw-feature-projects = { path = "../../features/projects" }
+claw-feature-restore = { path = "../../features/restore" }
+claw-feature-review = { path = "../../features/review" }
+claw-feature-session-menu = { path = "../../features/session-menu" }
+claw-feature-settings = { path = "../../features/settings" }
+claw-feature-subagents = { path = "../../features/subagents" }
+claw-feature-switcher = { path = "../../features/switcher" }
+claw-feature-tab-groups = { path = "../../features/tab-groups" }
+claw-feature-terminal-surface = { path = "../../features/terminal-surface" }
+claw-feature-timeline-extras = { path = "../../features/timeline-extras" }
+claw-feature-tips = { path = "../../features/tips" }
+claw-feature-workspace-tools = { path = "../../features/workspace-tools" }
+claw-kernel = { path = "../../crates/claw-kernel" }
+claw-platform = { path = "../../crates/claw-platform" }
+claw-servers = { path = "../../crates/claw-servers" }
+crc32fast = "1"
+flate2 = "1"
+image = { version = "0.25", default-features = false, features = ["png", "jpeg"] }
+claw-i18n = { path = "../../crates/claw-i18n" }
+claw-kit = { path = "../../crates/claw-kit" }
+claw-runtime = { path = "../../crates/claw-runtime" }
+claw-search = { path = "../../crates/claw-search" }
+claw-storage = { path = "../../crates/claw-storage" }
+claw-ui = { path = "../../crates/claw-ui" }
+claw-plugin-runtime = { path = "../../crates/claw-plugin-runtime" }
+claw-plugin-spec = { path = "../../crates/claw-plugin-spec" }
+project-icon = { path = "../../crates/project-icon" }
+rune-knobs.workspace = true
+rune-parts = { path = "../../crates/rune-parts", features = ["view"] }
+# The plugins (`plugin_host`), run on Luau. mlua is rune-luau's own, named here for the bindings.
+rune-luau = { workspace = true, features = ["serde"] }
+mlua.workspace = true
+rune-register.workspace = true
+rune = { workspace = true, features = ["avif"] }
+rune-kit = { workspace = true, features = ["markdown", "mermaid", "math"] }
+rune-theme-claw.workspace = true
+serde_json.workspace = true
+serde = { version = "1", features = ["derive"] }
+sha2 = "0.10"
+session-view = { path = "../../crates/session-view" }
+terminal = { path = "../../crates/terminal" }
+
+# Native desktop dependencies and Rune's agent tooling (`--snap`, `--tree`, `--script`, `--html`, ...) in
+# release builds too, as before Rune #834: the harnesses run release builds; `keys-overlay` keeps `--pointer`
+# and `--keys` there (Rune #857). Not in a page, where they would only add to the module.
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+browser-extensions = { path = "../../crates/browser-extensions" }
+browser-pane = { path = "../../crates/browser-pane" }
+# Random ids and passwords for plugins (System:RandomId, the askpass token).
+getrandom = "0.3"
+hex-client = { path = "../../crates/hex-client" }
+mimalloc = { version = "0.1", default-features = false }
+claw-feature-dictation = { path = "../../features/dictation" }
+claw-feature-notifications = { path = "../../features/notifications" }
+claw-feature-open-in = { path = "../../features/open-in" }
+claw-feature-updater = { path = "../../features/updater" }
+procwatch.workspace = true
+rune = { workspace = true, features = ["native-file-dialog", "metal-backend", "tooling", "keys-overlay"] }
+rune-mac.workspace = true
+rune-notify.workspace = true
+rune-perf.workspace = true
+ureq = { workspace = true, features = ["rustls"] }
+# The build's identity everywhere; its install, uninstall and update registration on Windows.
+win-install = { path = "../../crates/win-install" }
+
+# Browser (`wasm32`) equivalents used by desktop's own cross-target modules (ureq-web, audio
+# playback, page sign-out, and wasm_js getrandom). `apps/desktop/src/lib.rs` embeds Inter and
+# IBM Plex Mono directly on wasm32, so Rune's `embedded-fonts` faces are unreachable.
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+getrandom = { version = "0.3", features = ["wasm_js"] }
+js-sys = "0.3"
+ureq-web = { path = "../../crates/ureq-web" }
+wasm-bindgen = "0.2"
+wasm-bindgen-futures = "0.4"
+web-sys = { version = "0.3", features = ["HtmlAudioElement", "HtmlMediaElement", "Performance", "Window"] }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+browser-pane = { path = "../../crates/browser-pane", features = ["engine"] }
+# Ogg and Opus audio tracks in videos, which AVPlayer can't play (Rune decodes them).
+rune = { workspace = true, features = ["ogg-audio"] }
+libc = "0.2"
+
+# sha2 0.10 hashes in software on aarch64 unless `asm` is on; with it SHA-256 uses the Arm SHA2 instructions
+# (the browser engine's archive, an update's, the plugins'). macOS only: sha2-asm does not build with MSVC.
+[target.'cfg(all(target_os = "macos", target_arch = "aarch64"))'.dependencies]
+sha2 = { version = "0.10", features = ["asm"] }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+browser-pane = { path = "../../crates/browser-pane", features = ["engine"] }
+libc = "0.2"
+
+[target.'cfg(target_os = "windows")'.dependencies]
+browser-pane = { path = "../../crates/browser-pane", features = ["engine"] }
+windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_NetworkManagement_IpHelper", "Win32_NetworkManagement_Ndis", "Win32_Networking_WinSock", "Win32_Storage_FileSystem", "Win32_System_Console", "Win32_System_Diagnostics_Debug", "Win32_System_Diagnostics_ToolHelp", "Win32_System_JobObjects", "Win32_System_LibraryLoader", "Win32_System_Memory", "Win32_System_Power", "Win32_System_ProcessStatus", "Win32_System_SystemInformation", "Win32_System_Threading", "Win32_System_WindowsProgramming", "Win32_UI_Controls", "Win32_UI_WindowsAndMessaging"] }
+
+[build-dependencies]
+# The exe's icon, version and manifest resources on Windows.
+win-install = { path = "../../crates/win-install", features = ["resources"] }
+# The built-in plugins' Luau compiled to bytecode at build time (`build.rs`), with rune-luau's mlua.
+# Matches target `mlua`'s `serde` feature so native builds compile mlua and bstr once.
+mlua = { workspace = true, features = ["serde"] }
+# The built-in plugins' `locales/*.json`, read into one table each at build time.
+serde_json.workspace = true
+
+[lints]
+workspace = true

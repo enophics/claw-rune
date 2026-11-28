@@ -1,0 +1,22 @@
+[package]
+name = "claw-feature-restore"
+version = "0.0.1"
+description = "Window state restoration, composer drafts, blob attachments, timeline places, boot previews, offline transcript copies, and draft undo persistence for Claw (Rune)"
+edition = "2024"
+license.workspace = true
+publish = false
+
+[dependencies]
+claw-i18n = { path = "../../crates/claw-i18n" }
+claw-kernel = { path = "../../crates/claw-kernel" }
+claw-kit = { path = "../../crates/claw-kit" }
+claw-runtime = { path = "../../crates/claw-runtime" }
+claw-servers = { path = "../../crates/claw-servers" }
+claw-storage = { path = "../../crates/claw-storage" }
+claw-ui = { path = "../../crates/claw-ui" }
+rune.workspace = true
+serde = { version = "1", features = ["derive"] }
+serde_json.workspace = true
+
+[lints]
+workspace = true

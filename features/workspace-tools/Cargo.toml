@@ -1,0 +1,20 @@
+[package]
+name = "claw-feature-workspace-tools"
+version = "0.0.1"
+description = "New worktree branch picker, per-folder rune client MCP hub, Home session search, and full-text storage search for Claw (Rune)"
+edition = "2024"
+license.workspace = true
+publish = false
+
+[dependencies]
+claw-i18n = { path = "../../crates/claw-i18n" }
+claw-kernel = { path = "../../crates/claw-kernel" }
+claw-kit = { path = "../../crates/claw-kit" }
+claw-search = { path = "../../crates/claw-search" }
+claw-storage = { path = "../../crates/claw-storage" }
+claw-ui = { path = "../../crates/claw-ui" }
+rune.workspace = true
+rune-theme-claw.workspace = true
+
+[lints]
+workspace = true

@@ -1,0 +1,25 @@
+[package]
+name = "claw-feature-composer-input"
+version = "0.0.1"
+description = "Composer attachments, file uploads, dropzone overlay, suggestions state machine, history popover, slash commands, and prompt history for Claw (Rune)"
+edition = "2024"
+license.workspace = true
+publish = false
+
+[dependencies]
+image = { version = "0.25", default-features = false, features = ["png"] }
+claw-i18n = { path = "../../crates/claw-i18n" }
+claw-kernel = { path = "../../crates/claw-kernel" }
+claw-kit = { path = "../../crates/claw-kit" }
+claw-platform = { path = "../../crates/claw-platform" }
+claw-runtime = { path = "../../crates/claw-runtime" }
+claw-search = { path = "../../crates/claw-search" }
+claw-ui = { path = "../../crates/claw-ui" }
+rune.workspace = true
+rune-kit.workspace = true
+rune-theme-claw.workspace = true
+serde_json.workspace = true
+session-view = { path = "../../crates/session-view" }
+
+[lints]
+workspace = true

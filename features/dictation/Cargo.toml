@@ -1,0 +1,19 @@
+[package]
+name = "claw-feature-dictation"
+version = "0.0.1"
+description = "Hex voice dictation state machine, presence watcher, and composer toolbar controls for Claw (Rune)"
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+harness-log = { path = "../../crates/harness-log" }
+hex-client = { path = "../../crates/hex-client" }
+notify = "8"
+claw-i18n = { path = "../../crates/claw-i18n" }
+claw-kernel = { path = "../../crates/claw-kernel" }
+claw-ui = { path = "../../crates/claw-ui" }
+rune.workspace = true
+
+[lints]
+workspace = true

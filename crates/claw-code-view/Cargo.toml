@@ -1,0 +1,20 @@
+[package]
+name = "claw-code-view"
+version = "0.0.1"
+description = "Shared virtualized code and diff rendering primitives and data models for Claw (Rune)"
+edition = "2024"
+license.workspace = true
+publish = false
+
+[dependencies]
+claw-i18n = { path = "../claw-i18n" }
+claw-kit = { path = "../claw-kit" }
+claw-search = { path = "../claw-search" }
+claw-ui = { path = "../claw-ui" }
+rune.workspace = true
+rune-kit.workspace = true
+rune-theme-claw.workspace = true
+serde_json.workspace = true
+
+[lints]
+workspace = true

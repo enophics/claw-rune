@@ -1,0 +1,22 @@
+[package]
+name = "claw-feature-find"
+version = "0.0.1"
+description = "Session timeline Find (Cmd/Ctrl+F) state machine, incremental transcript search index, match highlighting, and find bar for Claw (Rune)"
+edition = "2024"
+license.workspace = true
+publish = false
+
+[dependencies]
+memchr = "2"
+claw-i18n = { path = "../../crates/claw-i18n" }
+claw-kernel = { path = "../../crates/claw-kernel" }
+claw-kit = { path = "../../crates/claw-kit" }
+claw-search = { path = "../../crates/claw-search" }
+claw-ui = { path = "../../crates/claw-ui" }
+rune.workspace = true
+rune-kit = { workspace = true, features = ["markdown"] }
+rune-theme-claw.workspace = true
+session-view = { path = "../../crates/session-view" }
+
+[lints]
+workspace = true

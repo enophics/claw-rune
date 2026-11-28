@@ -1,0 +1,32 @@
+# Generated from crates/claw-plugin-spec/contract.json by `cargo run -p claw-plugin-spec -- --write`. Do not edit.
+---
+base: luau
+name: claw
+globals:
+  task.spawn:
+    args:
+      - type: any
+      - required: false
+        type: "..."
+  task.defer:
+    args:
+      - type: any
+      - required: false
+        type: "..."
+  task.delay:
+    args:
+      - type: number
+      - type: any
+      - required: false
+        type: "..."
+  task.wait:
+    args:
+      - required: false
+        type: number
+  task.cancel:
+    args:
+      - type: any
+  warn:
+    args:
+      - required: false
+        type: "..."

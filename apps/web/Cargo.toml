@@ -1,0 +1,28 @@
+[package]
+name = "claw-web"
+version = "0.0.1"
+description = "Claw (Rune) in a browser: thin wasm32/WebGPU entry over claw-desktop"
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[lib]
+name = "claw_web"
+path = "src/lib.rs"
+crate-type = ["cdylib", "rlib"]
+test = false
+doctest = false
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+js-sys = "0.3"
+claw-desktop = { path = "../desktop", default-features = false }
+claw-i18n = { path = "../../crates/claw-i18n" }
+claw-kit = { path = "../../crates/claw-kit" }
+claw-storage = { path = "../../crates/claw-storage" }
+claw-ui = { path = "../../crates/claw-ui" }
+rune = { workspace = true, features = ["avif"] }
+wasm-bindgen = "0.2"
+web-sys = { version = "0.3", features = ["Document", "History", "Location", "Navigator", "PopStateEvent", "UrlSearchParams", "Window"] }
+
+[lints]
+workspace = true

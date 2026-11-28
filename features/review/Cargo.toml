@@ -1,0 +1,22 @@
+[package]
+name = "claw-feature-review"
+version = "0.0.1"
+description = "Review changes engine, untracked folder loader, narrow Changes view, and shared file-panel chrome for Claw (Rune)"
+edition = "2024"
+license.workspace = true
+publish = false
+
+[dependencies]
+claw-code-view = { path = "../../crates/claw-code-view" }
+claw-i18n = { path = "../../crates/claw-i18n" }
+claw-kernel = { path = "../../crates/claw-kernel" }
+claw-kit = { path = "../../crates/claw-kit" }
+claw-search = { path = "../../crates/claw-search" }
+claw-ui = { path = "../../crates/claw-ui" }
+rune.workspace = true
+rune-kit.workspace = true
+rune-theme-claw.workspace = true
+serde_json.workspace = true
+
+[lints]
+workspace = true

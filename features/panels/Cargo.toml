@@ -1,0 +1,20 @@
+[package]
+name = "claw-feature-panels"
+version = "0.0.1"
+description = "Session side, split, and bottom panel strip, drag/resize/closing state machines, launchers, menus, and persistence for Claw (Rune)"
+edition = "2024"
+license.workspace = true
+publish = false
+
+[dependencies]
+claw-i18n = { path = "../../crates/claw-i18n" }
+claw-kernel = { path = "../../crates/claw-kernel" }
+claw-runtime = { path = "../../crates/claw-runtime" }
+claw-ui = { path = "../../crates/claw-ui" }
+rune.workspace = true
+rune-knobs.workspace = true
+rune-theme-claw.workspace = true
+serde_json.workspace = true
+
+[lints]
+workspace = true

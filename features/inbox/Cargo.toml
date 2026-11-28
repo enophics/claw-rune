@@ -1,0 +1,22 @@
+[package]
+name = "claw-feature-inbox"
+version = "0.0.1"
+description = "Session prompt queue strip, drag/edit/rewrite state machines, durable prompt outbox, and receipt checks for Claw (Rune)"
+edition = "2024"
+license.workspace = true
+publish = false
+
+[dependencies]
+claw-i18n = { path = "../../crates/claw-i18n" }
+claw-kernel = { path = "../../crates/claw-kernel" }
+claw-kit = { path = "../../crates/claw-kit" }
+claw-platform = { path = "../../crates/claw-platform" }
+claw-runtime = { path = "../../crates/claw-runtime" }
+claw-storage = { path = "../../crates/claw-storage" }
+claw-ui = { path = "../../crates/claw-ui" }
+rune.workspace = true
+rune-theme-claw.workspace = true
+serde_json.workspace = true
+
+[lints]
+workspace = true
