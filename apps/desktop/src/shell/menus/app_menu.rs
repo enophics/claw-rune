@@ -124,7 +124,7 @@ const MENUS: [(&str, claw_i18n::Key, &[Row]); 6] = [
         it(claw_i18n::key!("desktop.menu.closeWindow"), Act::CloseWindow, Keys::None),
     ]),
     ("Help", claw_i18n::key!("desktop.menu.help"), &[
-        it(claw_i18n::key!("desktop.menu.documentation"), Act::Open("https://claw.ai/docs"), Keys::None),
+        it(claw_i18n::key!("desktop.menu.documentation"), Act::Open("https://claw.sc/docs"), Keys::None),
         it(claw_i18n::key!("desktop.menu.supportForum"), Act::Open("https://discord.com/invite/claw"), Keys::None),
         it(claw_i18n::key!("desktop.menu.exportLogs"), Act::ExportLogs, Keys::None),
         None,

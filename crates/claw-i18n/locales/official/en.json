@@ -1597,7 +1597,7 @@
   "settings.about.trademark": "Claw is a registered trademark of Enophic Innovations, Inc.",
   "settings.about.typeset": "Typeset in Inter and OpenMono",
   "settings.about.version": "Version {{version}}",
-  "settings.about.website": "www.claw.ai",
+  "settings.about.website": "www.claw.sc",
   "settings.about.writtenByNames": "Written by {{names}}",
   "settings.appearance.description": "Customize theme and fonts",
   "settings.appearance.row.reduceMotion.description": "Reduce animations or match your system",

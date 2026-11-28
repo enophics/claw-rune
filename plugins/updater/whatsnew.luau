@@ -10,7 +10,7 @@ local whatsnew = {}
 -- Bounds the changelog request, so a stalled connection never opens a dialog mid-session.
 whatsnew.TIMEOUT = 15
 
-whatsnew.CHANGELOG_URL = "https://claw.ai/changelog.json"
+whatsnew.CHANGELOG_URL = "https://claw.sc/changelog.json"
 
 export type Highlight = { title: string, description: string, media: { type: string, src: string, alt: string? }? }
 

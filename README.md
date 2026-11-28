@@ -1,9 +1,9 @@
 <p align="center">
-  <a href="https://claw.ai">
+  <a href="https://claw.sc">
     <picture>
-      <source srcset="https://claw.ai/brand/files/claw-wordmark-transparent-dark.svg" media="(prefers-color-scheme: dark)">
-      <source srcset="https://claw.ai/brand/files/claw-wordmark-transparent-light.svg" media="(prefers-color-scheme: light)">
-      <img src="https://claw.ai/brand/files/claw-wordmark-transparent-light.svg" alt="Claw" height="44">
+      <source srcset="https://claw.sc/brand/files/claw-wordmark-transparent-dark.svg" media="(prefers-color-scheme: dark)">
+      <source srcset="https://claw.sc/brand/files/claw-wordmark-transparent-light.svg" media="(prefers-color-scheme: light)">
+      <img src="https://claw.sc/brand/files/claw-wordmark-transparent-light.svg" alt="Claw" height="44">
     </picture>
   </a>
 </p>
@@ -16,7 +16,7 @@
 </p>
 
 <p align="center">
-  <a href="https://claw.ai"><picture><source srcset="https://claw.ai/brand/badges/claw-built-with-a-dark-20.svg" media="(prefers-color-scheme: dark)"><source srcset="https://claw.ai/brand/badges/claw-built-with-a-light-20.svg" media="(prefers-color-scheme: light)"><img src="https://claw.ai/brand/badges/claw-built-with-a-light-20.svg" alt="Built with Claw" height="20"></picture></a>
+  <a href="https://claw.sc"><picture><source srcset="https://claw.sc/brand/badges/claw-built-with-a-dark-20.svg" media="(prefers-color-scheme: dark)"><source srcset="https://claw.sc/brand/badges/claw-built-with-a-light-20.svg" media="(prefers-color-scheme: light)"><img src="https://claw.sc/brand/badges/claw-built-with-a-light-20.svg" alt="Built with Claw" height="20"></picture></a>
   <img src="https://img.shields.io/badge/engine-Rune-242424?style=flat-square&labelColor=161616" alt="Engine: Rune" height="20">
   <img src="https://img.shields.io/badge/backends-Metal%20%C2%B7%20DX12%20%C2%B7%20Vulkan%20%C2%B7%20WebGPU-242424?style=flat-square&labelColor=161616" alt="Backends: Metal, DX12, Vulkan, WebGPU" height="20">
 </p>

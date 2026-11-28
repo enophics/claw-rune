@@ -6,7 +6,7 @@ pub const EXE: &str = "claw-desktop.exe";
 /// as Claw Desktop shows in both. A display name only; the signature the updater trusts is
 /// the certificate's (`updater::windows::EXPECTED_PUBLISHER` in the app).
 pub const PUBLISHER: &str = "Claw";
-pub const HOMEPAGE: &str = "https://claw.ai";
+pub const HOMEPAGE: &str = "https://claw.sc";
 /// The scheme Claw Desktop registers. The install takes it too, so `claw://open?project=…`
 /// opens the project here; Claw Desktop takes it back each time it starts.
 pub const CLAW_SCHEME: &str = "claw";

@@ -467,7 +467,7 @@ fn manage(p: &Pal) -> El {
 
 fn skills_link<H: SettingsHost + 'static>(p: &Pal) -> El {
     let words = t!("settings.extensions.addSkills");
-    const URL: &str = "https://claw.ai/docs/skills";
+    const URL: &str = "https://claw.sc/docs/skills";
     text(words)
         .key("settings-extension-link")
         .font(BODY)

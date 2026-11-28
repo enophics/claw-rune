@@ -12,7 +12,7 @@ use serde_json::Value;
 
 use crate::client::encode_component;
 
-pub const CONSOLE_URL: &str = "https://claw.ai/console";
+pub const CONSOLE_URL: &str = "https://claw.sc/console";
 const GATEWAY_MARKER: &str = "/api/integration-gateway/";
 const GATEWAY_SUFFIX: &str = "/mcp";
 const BUILTIN_CONSOLE_SKILLS: [&str; 3] = ["claw", "report", "browser"];

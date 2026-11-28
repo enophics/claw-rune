@@ -49,7 +49,7 @@ Source: [official release workflow](https://github.com/enophics/claw/blob/38bd73
 | Windows | x64 + arm64 signed installer EXE | x64 + arm64 signed setup EXE and signed application ZIP |
 | Linux | x64 + arm64 AppImage, DEB, RPM; per-architecture Electron update feeds | Same architectures and packages; manual updates |
 | Signing | Apple Developer ID and notarization; Azure Authenticode; unsigned Linux packages | Same signing policy; every artifact checked against the producing job's SHA256SUMS digest |
-| Publishing | `claw.ai/files` (R2); `desktop` / distribution `claw` at `claw.ai/update`; `dev`, `beta`, `latest` | `enophic.com/release/claw/desktop-rune`, `dev` only, mirrored to GitHub releases; target names in the links above |
+| Publishing | `claw.sc/files` (R2); `desktop` / distribution `claw` at `claw.sc/update`; `dev`, `beta`, `latest` | `enophic.com/release/claw/desktop-rune`, `dev` only, mirrored to GitHub releases; target names in the links above |
 
 On a fully active day the schedule can build 24 OS/architecture combinations, up from seven (five Windows x64, one Windows arm64 and one Mac arm64). The change gate keeps idle runs to one Linux planning job, and concurrency lets the active release finish with only the newest pending run per channel. If runner spend exceeds budget, reduce the number of scheduled releases while retaining every target in each publish.
 
