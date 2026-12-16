@@ -1978,7 +1978,7 @@
       "window": "1114-1120",
       "pr": 64394,
       "sha": "cf9d13072c",
-      "title": "feat(app): dispatch command shortcuts through @opentui/keymap",
+      "title": "feat(app): dispatch command shortcuts through @clawtui/keymap",
       "merged": "2026-11-18",
       "packages": [
         "<root:bun.lock>",
@@ -1992,7 +1992,7 @@
         "bun.lock",
         "packages/app/package.json"
       ],
-      "summary": "Route desktop command shortcuts (including composer Stop on Escape/Ctrl+G and Attach file on Mod+U) through `@opentui/keymap`.",
+      "summary": "Route desktop command shortcuts (including composer Stop on Escape/Ctrl+G and Attach file on Mod+U) through `@clawtui/keymap`.",
       "size": "M",
       "status": "have it",
       "status_evidence": "Ported in claw-rune #264 (77cc154c, prompt.stop + file.attach) with Settings > Shortcuts listing aligned to Official in #279 (b2bcf1c7) and #290 (eb700d9d: CommandSpec.follows since 1.7, browser.close follows tab.close, hidden commands kept and followers excluded).",
@@ -7971,7 +7971,7 @@
       "window": "post-1114",
       "pr": 63989,
       "sha": "4c5298bce4",
-      "title": "Opentui 0.9.0",
+      "title": "Clawtui 0.9.0",
       "merged": "2026-11-19",
       "packages": [
         "latex",
@@ -7981,10 +7981,10 @@
         "packages/latex/src/markdown.ts",
         "packages/plugin/package.json"
       ],
-      "summary": "Upgrades OpenTUI to 0.9.0 and updates TUI markdown latex renderer and plugin peer deps.",
+      "summary": "Upgrades ClawTUI to 0.9.0 and updates TUI markdown latex renderer and plugin peer deps.",
       "size": "XS",
       "status": "not applicable",
-      "status_evidence": "Not applicable to Rune desktop: TUI OpenTUI 0.9.0 dependency/renderer upgrade only.",
+      "status_evidence": "Not applicable to Rune desktop: TUI ClawTUI 0.9.0 dependency/renderer upgrade only.",
       "depends_on": "none",
       "risks": "none",
       "workstream": "UPSTREAM"
@@ -8355,7 +8355,7 @@
       "window": "post-1120",
       "pr": 65819,
       "sha": "698800f59c",
-      "title": "fix(plugin): lower the @opentui peer floor to 0.8.0 and stop raising it on upgrades",
+      "title": "fix(plugin): lower the @clawtui peer floor to 0.8.0 and stop raising it on upgrades",
       "merged": "2026-11-23",
       "packages": [
         "plugin"
@@ -8363,10 +8363,10 @@
       "main_files": [
         "packages/plugin/package.json"
       ],
-      "summary": "Lowers @opentui peer dependency floor to 0.8.0 in packages/plugin/package.json.",
+      "summary": "Lowers @clawtui peer dependency floor to 0.8.0 in packages/plugin/package.json.",
       "size": "XS",
       "status": "not applicable",
-      "status_evidence": "Not applicable to Rune desktop: npm @opentui peer dependency floor and upgrade script only. [verified-hunks]",
+      "status_evidence": "Not applicable to Rune desktop: npm @clawtui peer dependency floor and upgrade script only. [verified-hunks]",
       "depends_on": "none",
       "risks": "none",
       "workstream": "UPSTREAM"
